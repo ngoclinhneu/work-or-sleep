@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pomodoro Module</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .pomodoro-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center; 
+        justify-content: center; 
+        min-height: 80vh; 
+        width: 100%;
+        text-align: center;
+    }
+    
+    .setup-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+
+    .btn-container {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+<div class="dashboard-container">
+  <div class="pomodoro-wrapper">
+      
+      <div class="setup-container">
+        <div class="setup-item">
+          <label style="display: block; font-size: 10px; color: #8b9bb4; margin-bottom: 5px;">PHÚT LÀM</label>
+          <input type="number" id="work-input" value="25" min="1" 
+                 style="width: 70px; padding: 10px; background: #0d1117; border: 1px solid #38bdf8; color: white; text-align: center;">
+        </div>
+        <div style="font-size: 24px; color: #38bdf8; margin-top: 15px;">:</div>
+        <div class="setup-item">
+          <label style="display: block; font-size: 10px; color: #8b9bb4; margin-bottom: 5px;">PHÚT NGHỈ</label>
+          <input type="number" id="break-input" value="5" min="1"
+                 style="width: 70px; padding: 10px; background: #0d1117; border: 1px solid #4ade80; color: white; text-align: center;">
+        </div>
+      </div>
+
+      <div id="timer-display" style="font-size: 120px; font-weight: bold; color: #38bdf8; margin: 20px 0; font-family: monospace;">
+        25:00
+      </div>
+
+      <div class="btn-container">
+        <button class="btn-outline" id="btn-start-timer" style="min-width: 140px; padding: 12px; background: white; color: black; font-weight: bold; border: none;">BẮT ĐẦU</button>
+        <button class="btn-outline" id="btn-reset-timer" style="min-width: 140px; padding: 12px; border: 1px solid #f87171; color: #f87171; background: transparent;">ĐẶT LẠI</button>
+      </div>
+
+  </div>
+</div>
+
+<script src="pomodoro.js"></script>
+</body>
+</html>

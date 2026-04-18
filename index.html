@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorkOrSleep</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> 
+</head>
+<body>
+    <div class="app-container">
+        
+        <header class="top-header">
+            <div class="logo">
+                <span class="logo-icon">⊿</span> WorkOrSleep
+            </div>
+            <div class="search-bar">
+                <span class="search-icon">⚲</span>
+                <input type="text" placeholder="Search tasks, projects...">
+            </div>
+            <div class="user-actions">
+                <button class="icon-btn">🔔</button>
+                <button class="icon-btn">👤</button>
+            </div>
+        </header>
+
+        <div class="main-layout">
+            
+            <aside class="side-column">
+                <div class="neon-box">
+                    <div class="box-title">Danh mục</div>
+                    <div class="box-content">
+                        <ul class="category-list">
+                            <li class="active">> Tất cả</li>
+                            <li>> Học tập </li>
+                            <li>> Công việc</li>
+                            <li>> Cá nhân</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="neon-box">
+                    <div class="box-title">Thành viên</div>
+                    <div class="box-content">
+                        <div style="display: flex; gap: 8px; margin-bottom: 15px; width: 100%;">
+                            <input type="text" placeholder="Nhập tên..." style="flex: 1; min-width: 0; background: var(--bg-panel); border: 1px solid transparent; border-radius: 6px; color: var(--text-main); padding: 10px 12px; outline: none; font-size: 14px; transition: 0.2s;">
+                            <button class="add-task-btn" style="padding: 10px 16px; flex-shrink: 0; white-space: nowrap;">Thêm</button>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="center-column">
+                
+                <div class="toolbar">
+                    <button class="tool-btn active" data-target="tab-tasks">☑ Nhiệm vụ</button>
+                    <button class="tool-btn" data-target="tab-pomodoro">⏱ Pomodoro</button>    
+                    <button class="tool-btn" data-target="tab-budget">💰 Chi tiêu</button>
+                    <button class="tool-btn" data-target="tab-analytics">📊 Phân tích</button> 
+                </div>
+
+                <div id="tab-tasks" class="tab-content" style="display: block;">
+                    <div class="neon-box">
+                        <div class="box-title" style="font-size: 18px;">Nhiệm vụ hôm nay</div>
+                        <div class="box-content">
+                            <div class="input-group">
+                                <input type="text" id="task-input" placeholder="Nhập công việc mới...">
+                                <input type="date" id="task-deadline" style="padding: 10px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-panel); color: var(--text-main); outline: none;">
+                                <button id="btn-add-task" class="add-task-btn">Thêm</button>
+                            </div>
+                            <ul id="task-list" class="task-list"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-pomodoro" class="tab-content" style="display: none;">
+                    <div class="neon-box">
+                        <div class="box-title" id="pomodoro-status" style="color: var(--accent-color); font-size: 18px;">SẴN SÀNG LÀM VIỆC?</div>
+                        <div class="box-content pomodoro-wrapper">
+                            <div class="setup-container">
+                                <div class="setup-item">
+                                    <label>PHÚT LÀM</label>
+                                    <input type="number" id="work-input" value="25" min="1">
+                                </div>
+                                <div class="setup-colon">:</div>
+                                <div class="setup-item">
+                                    <label>PHÚT NGHỈ</label>
+                                    <input type="number" id="break-input" value="5" min="1">
+                                </div>
+                            </div>
+                            <div id="timer-display" class="timer-text">25:00</div>
+                            <div class="btn-container">
+                                <button class="add-task-btn" id="btn-start-timer" style="min-width: 120px;">Bắt đầu</button>
+                                <button class="btn-outline-danger" id="btn-reset-timer" style="min-width: 120px;">Đặt lại</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-budget" class="tab-content" style="display: none;">
+                    <div class="neon-box">
+                        <div class="box-title" style="color: #4ade80;">Quản lý chi tiêu</div>
+                        <div class="box-content budget-wrapper">
+                            <form id="budget-form" class="budget-form">
+                                <input type="number" id="amount" placeholder="Số tiền" required>
+                                <input type="text" id="desc" placeholder="Mô tả" required>
+                                <select id="type">
+                                    <option value="income">Thu</option>
+                                    <option value="expense">Chi</option>
+                                </select>
+                                <button type="submit" class="add-task-btn">Lưu</button>
+                            </form>
+                            
+                            <div class="stats budget-stats">
+                                <div class="stat-box income-box">
+                                    <h3>Thu</h3>
+                                    <p id="total-income">0 VNĐ</p>
+                                </div>
+                                <div class="stat-box expense-box">
+                                    <h3>Chi</h3>
+                                    <p id="total-expense">0 VNĐ</p>
+                                </div>
+                            </div>
+                            <div class="balance">
+                                <p>Số dư hiện tại: <span id="balance" style="color: var(--accent-color);">0 VNĐ</span></p>
+                            </div>
+
+                            <ul id="budget-list" class="task-list" style="margin-top: 20px;"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-analytics" class="tab-content" style="display: none;">
+                    <div class="neon-box">
+                        <div class="box-title">PHÂN TÍCH</div>
+                        <div class="box-content analytics-grid">
+                            
+                            <div class="chart-box">
+                                <div style="position: relative; width: 100%; height: 250px;">
+                                    <canvas id="taskChart"></canvas>
+                                </div>
+                            </div>
+                            
+                            <div class="chart-box">
+                                <h3 style="text-align: center; margin-bottom: 20px; font-size: 18px; color: var(--text-main);">Hiệu suất tuần</h3>
+                                <div style="position: relative; width: 100%; height: 250px;">
+                                    <canvas id="weeklyChart"></canvas>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <aside class="side-column">
+                <div class="neon-box" id="stats-box">
+                    <div class="box-title" style="color: var(--accent-color);">THỐNG KÊ TASK</div>
+                    <div class="box-content">
+                        <div class="stat-item">
+                            <span>Tổng số:</span>
+                            <span id="stat-total" style="font-weight: bold; font-size: 18px; color: var(--text-main);">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Đã xong:</span>
+                            <span id="stat-completed" style="font-weight: bold; font-size: 18px; color: #4ade80;">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Đang chờ:</span>
+                            <span id="stat-pending" style="font-weight: bold; font-size: 18px; color: #f87171;">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="neon-box">
+                    <div class="box-title">Lịch </div>
+                    <div class="box-content">
+                        <div id="calendar-header" style="font-size: 14px; margin-bottom: 10px; font-weight: bold; text-align: center;"></div>
+                        
+                        <div id="calendar-grid" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; font-size: 11px;">
+                            <div style="color: var(--text-muted);">S</div><div style="color: var(--text-muted);">M</div><div style="color: var(--text-muted);">T</div><div style="color: var(--text-muted);">W</div><div style="color: var(--text-muted);">T</div><div style="color: var(--text-muted);">F</div><div style="color: var(--text-muted);">S</div>
+                        </div>
+
+                        <div id="deadline-tooltip" style="display: none; position: fixed; background: var(--text-main); color: white; border-radius: 4px; padding: 8px; font-size: 12px; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.15); pointer-events: none;">
+                        </div>
+                    </div>
+                </div>
+            </aside> 
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="pomodoro.js"></script>
+    <script src="budget.js"></script>
+    <script src="chart.js"></script>
+</body>
+</html>

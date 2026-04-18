@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý Chi tiêu</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+.center-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+#budget-form input,
+#budget-form select,
+#budget-form button {
+  font-size: 18px;
+  padding: 10px 15px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+}
+
+#budget-list li {
+  font-size: 18px;
+  line-height: 1.8;
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 12px;
+  background: #f0f9ff;
+  text-align: center;
+}
+
+#tab-budget div {
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 12px;
+  background: #f9fafb;
+}
+.back-btn {
+  display: inline-block;
+  padding: 10px 15px;
+  background: #38bdf8; 
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 20px;
+}
+
+.stat-box {
+  background: #f9fafb;
+  padding: 15px;
+  border-radius: 12px;
+  width: 150px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.balance {
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+}
+.back-btn {
+  display: inline-block;
+  padding: 10px 15px;
+  background: #f3f4f6; 
+  color: #000;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 20px;
+}
+
+.stat-box {
+  background: #f9fafb;
+  padding: 15px;
+  border-radius: 12px;
+  width: 220px; 
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.balance {
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.income-box {
+  background: #dcfce7; 
+}
+
+.expense-box {
+  background: #fee2e2; 
+}
+
+
+  </style>
+</head>
+<body>
+    <div class="dashboard-container">
+    <header class="header" style="display:flex; justify-content:space-between; align-items:center;">
+
+        <h2 class="box-title" style="flex:1; text-align:center; margin:0; font-size:28px; font-weight:bold; color:#000;">
+            Quản lý Chi tiêu
+        </h2>
+
+        <div style="width:100px;"></div>
+        </header>
+
+        <main class="center-column">
+        <div class="large-box" style="justify-content:center; text-align:center;">
+            <form id="budget-form" style="margin: 20px 0; display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+            <input type="number" id="amount" placeholder="Số tiền" required>
+            <input type="text" id="desc" placeholder="Mô tả" required>
+            <select id="type">
+                <option value="income">Thu</option>
+                <option value="expense">Chi</option>
+            </select>
+            <button type="submit">Lưu</button>
+            </form>
+
+            <ul id="budget-list" class="task-list" style="max-width:500px; margin:0 auto;"></ul>
+
+            <div class="stats">
+            <div class="stat-box income-box">
+                <h3>Thu</h3>
+                <p id="total-income">0 VNĐ</p>
+            </div>
+            <div class="stat-box expense-box">
+                <h3>Chi</h3>
+                <p id="total-expense">0 VNĐ</p>
+            </div>
+            </div>
+            <div class="balance">
+            <p>Số dư hiện tại: <span id="balance">0 VNĐ</span></p>
+            </div>
+        </div>
+        </main>
+    </div>
+
+  <script src="budget.js"></script>
+</body>
+</html>

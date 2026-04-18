@@ -252,17 +252,26 @@ canvas {
         grid-template-columns: 1fr;
     }
 }
-
-/* Điện thoại di động */
+/* Mobile nhỏ */
 @media (max-width: 600px) {
     .top-header {
-        flex-direction: column;
-        gap: 10px;
-        align-items: flex-start;
+        flex-wrap: wrap; 
+        padding: 15px 20px;
+    }
+    
+    .logo {
+        flex: 1; 
+    }
+
+    .user-actions {
+        order: 2; 
     }
 
     .search-bar {
-        width: 100%;
+        flex: 0 0 100%; 
+        order: 3; 
+        margin-top: 15px;
+        margin-left: 0;
     }
 
     .box-content {
